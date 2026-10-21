@@ -1,0 +1,42 @@
+services:
+  
+  trigger:
+    container_name: trigger
+    image: ghcr.io/gluecka/red_tomato/trigger:1.0
+    privileged: true
+    restart: on-failure:3
+    networks:
+      private_docker_network:
+        ipv4_address: 10.0.0.2
+
+  # data:
+  #   container_name: data
+  #   image: ghcr.io/gluecka/data:lastest
+  #   privileged: true
+  #   restart: on-failure:3
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #    - influx
+  #   networks:
+  #     private_docker_network:
+  #       ipv4_address: 10.0.0.3
+
+  # influx:
+
+  #   networks:
+  #     private_docker_network:
+  #       ipv4_address: 10.0.0.4
+
+  # grafana:
+
+  #   networks:
+  #     private_docker_network:
+  #       ipv4_address: 10.0.0.5
+
+
+
+networks:
+  private_docker_network:
+    external: true
+    name: private_docker_network

@@ -41,13 +41,13 @@ while True:
         if object_decision.trigger_decision == True:
             GPIO.setup(26, GPIO.OUT)
 
-            print(f'Percentage: {object_decision.percent_calculation}')
-            print("Wathering is started")
+#            print(f'Percentage: {object_decision.percent_calculation}')
+#            print("Wathering is started")
 
             time.sleep(config['wathering_time'])
             GPIO.setup(26, GPIO.IN)
 
-            print("Wathering is stopped")
+#            print("Wathering is stopped")
 
             time.sleep(config['effect_time'])
         else:
